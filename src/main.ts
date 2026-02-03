@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { PinoLoggerService } from './modules/logger/pino-logger.service';
+import { SentryInterceptor } from './modules/sentry/sentry.interceptor';
 
 const env = process.env.NODE_ENV || 'development';
 const isDevelopment = env === 'development';
@@ -12,6 +13,10 @@ async function bootstrap() {
   // Use Pino logger globally
   const pinoLogger = app.get(PinoLoggerService);
   app.useLogger(pinoLogger);
+
+  // Use Sentry interceptor for error tracking
+  const sentryInterceptor = app.get(SentryInterceptor);
+  app.useGlobalInterceptors(sentryInterceptor);
 
   app.useGlobalPipes(
     new ValidationPipe({
