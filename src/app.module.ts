@@ -4,6 +4,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
 import { APP_CONFIG } from './config';
 import { UserModule } from './modules/user/user.module';
+import { LoggerModule } from './modules/logger/logger.module';
 
 const envFilePath = `./env/.env.${process.env.NODE_ENV || 'development'}`;
 
@@ -14,6 +15,7 @@ const envFilePath = `./env/.env.${process.env.NODE_ENV || 'development'}`;
       load: APP_CONFIG,
       envFilePath,
     }),
+    LoggerModule,
     DatabaseModule,
     AuthModule,
     UserModule,

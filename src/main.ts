@@ -1,12 +1,17 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
+import { PinoLoggerService } from './modules/logger/pino-logger.service';
 
 const env = process.env.NODE_ENV || 'development';
 const isDevelopment = env === 'development';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Use Pino logger globally
+  const pinoLogger = app.get(PinoLoggerService);
+  app.useLogger(pinoLogger);
 
   app.useGlobalPipes(
     new ValidationPipe({
