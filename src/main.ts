@@ -3,6 +3,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { PinoLoggerService } from './modules/logger/pino-logger.service';
 import { SentryInterceptor } from './modules/sentry/sentry.interceptor';
+import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 
 const env = process.env.NODE_ENV || 'development';
 const isDevelopment = env === 'development';
@@ -16,7 +17,7 @@ async function bootstrap() {
 
   // Use Sentry interceptor for error tracking
   const sentryInterceptor = app.get(SentryInterceptor);
-  app.useGlobalInterceptors(sentryInterceptor);
+  app.useGlobalInterceptors(sentryInterceptor, new TransformInterceptor());
 
   app.useGlobalPipes(
     new ValidationPipe({
