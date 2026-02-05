@@ -5,6 +5,7 @@ import { AppModule } from './app.module';
 import { PinoLoggerService } from './modules/logger/pino-logger.service';
 import { SentryInterceptor } from './modules/sentry/sentry.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
+import cookieParser from 'cookie-parser';
 
 const env = process.env.NODE_ENV || 'development';
 const isDevelopment = env === 'development';
@@ -19,6 +20,9 @@ async function bootstrap() {
   // Use Sentry interceptor for error tracking
   const sentryInterceptor = app.get(SentryInterceptor);
   app.useGlobalInterceptors(sentryInterceptor, new TransformInterceptor());
+
+  // enable cookie parsing so guards can read cookies
+  app.use(cookieParser());
 
   app.useGlobalPipes(
     new ValidationPipe({

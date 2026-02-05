@@ -11,9 +11,9 @@ export class AppResponseDto<T = any> {
   message?: string;
 
   @ApiPropertyOptional({
-    description: 'Response payload (type varies per endpoint)',
+    description: 'Response data',
   })
-  data?: T;
+  data?: T | null;
 
   @ApiPropertyOptional({
     description: 'Optional metadata (pagination, totals, etc.)',
