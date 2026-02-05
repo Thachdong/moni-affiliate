@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { PinoLoggerService } from './modules/logger/pino-logger.service';
 import { SentryInterceptor } from './modules/sentry/sentry.interceptor';
@@ -32,6 +33,19 @@ async function bootstrap() {
   });
 
   app.setGlobalPrefix('api');
+
+  // Setup Swagger
+  if (isDevelopment) {
+    const config = new DocumentBuilder()
+      .setTitle('Moni Affiliate API')
+      .setDescription('Affiliate Management System API documentation')
+      .setVersion('1.0')
+      .addTag('auth', 'Authentication endpoints')
+      .addTag('user', 'User management endpoints')
+      .build();
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('docs', app, document);
+  }
 
   await app.listen(process.env.PORT ?? 3000);
 }
